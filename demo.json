@@ -1,0 +1,36 @@
+{
+  "Records": [
+    {
+      "eventID": "grant",
+      "eventTime": "2026-01-01T00:00:00+00:00",
+      "eventName": "AttachUserPolicy",
+      "eventSource": "iam.amazonaws.com",
+      "recipientAccountId": "000000000001",
+      "requestParameters": {
+        "userName": "sam",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    },
+    {
+      "eventID": "key",
+      "eventTime": "2025-12-31T23:52:40+00:00",
+      "eventName": "CreateAccessKey",
+      "eventSource": "iam.amazonaws.com",
+      "recipientAccountId": "000000000001",
+      "requestParameters": {
+        "userName": "sam"
+      }
+    },
+    {
+      "eventID": "approved",
+      "eventTime": "2026-01-01T00:00:00+00:00",
+      "eventName": "AttachUserPolicy",
+      "eventSource": "iam.amazonaws.com",
+      "recipientAccountId": "000000000001",
+      "requestParameters": {
+        "userName": "lee",
+        "policyArn": "arn:aws:iam::aws:policy/AdministratorAccess"
+      }
+    }
+  ]
+}
