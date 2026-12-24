@@ -17,6 +17,31 @@ python3 evaluate.py
 
 The demo contains two grants. Sam's key was created 440 seconds before the grant. The default 900-second window flags Sam, while the 300-second window flags neither user. Lee's grant still warrants review.
 
+## AI-assisted defense | Who gets to decide?
+
+Attackers can use AI to move faster. I want defenders to get the same advantage while keeping every decision traceable to evidence.
+
+In the demo, a key appears 440 seconds before an administrator grant. A useful first question is whether the ticket authorized **both** actions. A ticket for the grant alone would leave the earlier key unexplained.
+
+```sh
+python3 brief.py demo.json
+python3 brief.py demo.json --reply reply.json
+# Case 1 | Does the change ticket cover both actions?
+```
+
+The first command produces a prompt for an approved assistant. Only case numbers and relative timing leave the event fields in this view. The second command checks a sample response locally. Keep the input unchanged between steps. Case numbers are positional.
+
+| Proposed response | Local result |
+|---|---|
+| Ask about approval for case 1 at −440 seconds | Display the reviewed question |
+| Report +440 seconds | Reject the changed evidence |
+| Add a malicious verdict or request account deactivation | Reject the response |
+| Omit or duplicate a case | Reject the batch |
+
+This is a manual handoff. No model API is called. The verifier checks structure and timing, and cannot judge which question is best. Two cases with identical offsets are indistinguishable to the model apart from their numbers. The analyst checks original records and decides how to respond.
+
+**Open experiment.** Compare against asking the approval question first every time. Randomize cases across analysts and track median time to a supported disposition and missed unauthorized changes. No speedup has been measured.
+
 ## IAM-001
 
 1. Select IAM CreateAccessKey and AttachUserPolicy events without errorCode. Require the exact commercial AWS AdministratorAccess policy ARN for grants.
